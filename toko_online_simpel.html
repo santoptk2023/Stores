@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Toko Online Sederhana</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      margin: 0;
+      background: #f7f7f7;
+    }
+    header {
+      background: #4a90e2;
+      color: #fff;
+      padding: 20px;
+      text-align: center;
+    }
+    .container {
+      max-width: 1000px;
+      margin: auto;
+      padding: 20px;
+    }
+    .produk-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .produk {
+      background: white;
+      padding: 15px;
+      border-radius: 10px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+      text-align: center;
+    }
+    .produk img {
+      width: 100%;
+      border-radius: 8px;
+    }
+    .btn-beli {
+      display: inline-block;
+      margin-top: 10px;
+      padding: 10px 15px;
+      background: #4a90e2;
+      color: white;
+      border-radius: 6px;
+      text-decoration: none;
+    }
+    footer {
+      text-align: center;
+      padding: 15px;
+      margin-top: 40px;
+      background: #ddd;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Toko Online Sederhana</h1>
+  </header>
+
+  <div class="container">
+    <h2>Daftar Produk</h2>
+    <div class="produk-grid">
+
+      <div class="produk">
+        <img src="https://via.placeholder.com/300" alt="Produk 1" />
+        <h3>Produk 1</h3>
+        <p>Rp 50.000</p>
+        <a class="btn-beli" href="#">Beli</a>
+      </div>
+
+      <div class="produk">
+        <img src="https://via.placeholder.com/300" alt="Produk 2" />
+        <h3>Produk 2</h3>
+        <p>Rp 75.000</p>
+        <a class="btn-beli" href="#">Beli</a>
+      </div>
+
+      <div class="produk">
+        <img src="https://via.placeholder.com/300" alt="Produk 3" />
+        <h3>Produk 3</h3>
+        <p>Rp 100.000</p>
+        <a class="btn-beli" href="#">Beli</a>
+      </div>
+
+    </div>
+  </div>
+
+  <footer>
+    <p>&copy; 2025 Toko Online Sederhana</p>
+  </footer>
+  <div id="cart" style="position:fixed; right:20px; top:80px; background:white; padding:15px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.15); width:250px; display:none;">
+    <h3>Keranjang</h3>
+    <ul id="cart-items"></ul>
+    <p><strong>Total: </strong><span id="cart-total">0</span></p>
+    <a id="wa-checkout" href="#" style="display:block; margin-top:10px; padding:10px; background:#25d366; color:white; text-align:center; border-radius:8px; text-decoration:none;">Checkout via WhatsApp</a>
+    <textarea id="buyer-note" placeholder="Catatan untuk penjual..." style="width:100%; margin-top:10px; padding:8px; border-radius:6px; border:1px solid #ccc;"></textarea>
+  </div>
+
+  <script>
+    const cartBtn = document.createElement('button');
+    cartBtn.textContent = 'Lihat Keranjang';
+    cartBtn.style = 'position:fixed; right:20px; bottom:20px; padding:12px 18px; background:#4a90e2; color:white; border:none; border-radius:8px; cursor:pointer;';
+    document.body.appendChild(cartBtn);
+
+    const cart = document.getElementById('cart');
+    const cartItems = document.getElementById('cart-items');
+    const cartTotal = document.getElementById('cart-total');
+    let total = 0;
+
+    document.querySelectorAll('.btn-beli').forEach((btn, index) => {
+      btn.addEventListener('click', () => {
+        const produk = btn.parentElement.querySelector('h3').textContent;
+        const harga = parseInt(btn.parentElement.querySelector('p').textContent.replace(/\D/g,''));
+
+        const li = document.createElement('li');
+        li.textContent = produk + ' - Rp ' + harga.toLocaleString();
+        cartItems.appendChild(li);
+
+        total += harga;
+        cartTotal.textContent = 'Rp ' + total.toLocaleString();
+        alert('Produk ditambahkan ke keranjang!');
+      });
+    });
+
+    const waBtn = document.getElementById('wa-checkout');
+    waBtn.addEventListener('click', () => {
+      let pesan = 'Halo 🛒, saya ingin memesan 📦:%0A%0A';
+      let index = 1;
+      document.querySelectorAll('#cart-items li').forEach(item => {
+        pesan += index + '. ' + item.textContent + '%0A';
+        index++;
+      });
+      const note = document.getElementById('buyer-note').value || '-';
+      pesan += '%0A📦 Subtotal: ' + cartTotal.textContent + '%0A';
+      pesan += '📝 Catatan: ' + note + '%0A';
+      pesan += 'Terima kasih!';
+      waBtn.href = 'https://wa.me/6280000000000?text=' + pesan;
+    });
+      pesan += '%0A📦 Subtotal: ' + cartTotal.textContent + '%0A';
+      pesan += 'Terima kasih!';
+      waBtn.href = 'https://wa.me/6280000000000?text=' + pesan;
+    });
+
+    cartBtn.addEventListener('click', () => {
+      cart.style.display = cart.style.display === 'none' ? 'block' : 'none';
+    });
+  </script>
+</body>
+</html>
